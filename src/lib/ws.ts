@@ -14,7 +14,6 @@ class PansaWS {
 
     this.ws.onopen = () => {
       const mode = getAuthMode();
-      // enterprise cookie mode: backend should accept cookie at WS upgrade OR accept token message optionally
       const token = getAccessToken();
       if (token) this.ws?.send(JSON.stringify({ type: "auth", token }));
       else if (mode === "cookie") this.ws?.send(JSON.stringify({ type: "auth_cookie" }));
@@ -32,7 +31,10 @@ class PansaWS {
 
   on(handler: Handler) {
     this.handlers.add(handler);
-    return () => this.handlers.delete(handler);
+    // ✅ cleanup MUST return void
+    return () => {
+      this.handlers.delete(handler);
+    };
   }
 }
 
