@@ -1,26 +1,127 @@
 @import "tailwindcss";
 
+/* ===== PansaGroup - Enterprise Slate Green (Brighter) ===== */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Background lebih terang dari hitam, tetap hijau tua */
+  --background: 156 24% 12%;
+  --foreground: 0 0% 96%;
+
+  /* Surface */
+  --card: 156 22% 15%;
+  --card-foreground: 0 0% 96%;
+
+  --popover: 156 22% 15%;
+  --popover-foreground: 0 0% 96%;
+
+  /* Brand green */
+  --primary: 152 70% 42%;
+  --primary-foreground: 0 0% 98%;
+
+  /* Secondary surfaces */
+  --secondary: 156 18% 18%;
+  --secondary-foreground: 0 0% 96%;
+
+  --muted: 156 16% 18%;
+  --muted-foreground: 0 0% 72%;
+
+  --accent: 152 28% 20%;
+  --accent-foreground: 0 0% 96%;
+
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 98%;
+
+  --border: 156 14% 26%;
+  --input: 156 14% 26%;
+  --ring: 152 70% 42%;
+
+  --radius: 16px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html, body { height: 100%; }
+body { background: hsl(var(--background)); color: hsl(var(--foreground)); }
+* { scroll-behavior: smooth; }
+::selection { background: rgba(34, 197, 94, .18); }
+
+/* ===== Enterprise Background Layers ===== */
+/* lebih terang, lebih “hidup”, tapi tidak norak */
+.bg-enterprise-app {
+  background:
+    radial-gradient(1200px 700px at 50% 10%, rgba(16,185,129,.18), transparent 55%),
+    radial-gradient(900px 600px at 15% 78%, rgba(16,185,129,.10), transparent 58%),
+    radial-gradient(800px 520px at 88% 75%, rgba(16,185,129,.08), transparent 60%),
+    linear-gradient(180deg, rgba(255,255,255,.06), rgba(0,0,0,0));
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ===== Enterprise Canvas (lebih terang, tidak hitam kosong) ===== */
+.bg-enterprise-canvas {
+  background:
+    linear-gradient(180deg,
+      hsl(156 22% 12%) 0%,
+      hsl(156 22% 10%) 45%,
+      hsl(156 24% 9%) 100%
+    );
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ambient lebih halus */
+.ambient {
+  position: absolute;
+  inset: -22%;
+  background:
+    radial-gradient(680px 460px at 18% 18%, rgba(16,185,129,.13), transparent 62%),
+    radial-gradient(560px 420px at 82% 26%, rgba(16,185,129,.10), transparent 64%),
+    radial-gradient(820px 580px at 50% 86%, rgba(16,185,129,.08), transparent 68%);
+  pointer-events: none;
 }
+
+/* grid halus */
+.pansa-grid {
+  background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,.06) 1px, transparent 0);
+  background-size: 26px 26px;
+  opacity: .16;
+}
+
+/* noise: bikin premium */
+.noise {
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.02), rgba(255,255,255,.02) 1px, transparent 1px, transparent 3px),
+    repeating-linear-gradient(90deg, rgba(0,0,0,.02), rgba(0,0,0,.02) 1px, transparent 1px, transparent 3px);
+  opacity: .12;
+  mix-blend-mode: overlay;
+}
+
+/* ===== Animations ===== */
+@keyframes floaty { 0%{transform:translateY(0)} 50%{transform:translateY(-8px)} 100%{transform:translateY(0)} }
+.floaty { animation: floaty 6s ease-in-out infinite; }
+
+@keyframes pop { 0%{transform:translateY(4px) scale(.985);opacity:0} 100%{transform:translateY(0) scale(1);opacity:1} }
+.pop-in { animation: pop .22s ease-out both; }
+
+@keyframes shimmer { 0%{background-position:-200% 0} 100%{background-position:200% 0} }
+.shimmer {
+  background: linear-gradient(90deg, rgba(255,255,255,.05), rgba(255,255,255,.10), rgba(255,255,255,.05));
+  background-size: 200% 100%;
+  animation: shimmer 1.1s linear infinite;
+}
+
+/* ===== Glass / Surface ===== */
+.glass {
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.10);
+  backdrop-filter: blur(14px);
+}
+
+/* ===== Inputs (biar tidak putih) ===== */
+.input-enterprise {
+  background: rgba(0,0,0,.18) !important;
+  border: 1px solid rgba(255,255,255,.12) !important;
+  color: rgba(255,255,255,.92) !important;
+}
+.input-enterprise::placeholder { color: rgba(255,255,255,.40) !important; }
+.input-enterprise:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(16,185,129,.18) !important;
+  border-color: rgba(16,185,129,.35) !important;
+}
+
+.btn-pop { transition: transform .12s ease, filter .12s ease; }
+.btn-pop:active { transform: scale(.985); }
